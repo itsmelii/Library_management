@@ -17,47 +17,44 @@ class Information:
     @staticmethod
     def printed_menu():
         print(f"\nThe main menu")
-        print("--")
+        print("────୨ৎ────────୨ৎ────")
         print("1. Adding Book")
         print("2. List of Book")
         print("3. Searching Book")
         print("4. Borrowing Book")
         print("5. Returning Book")
         print("6. Exit")
-        choice = input("Enter your choice: ")
-        if choice == "1":
-            BookManager.add_books()
-        elif choice == "2":
-            pass
-        elif choice == "3":
-            BookManager.search_books()
+        while True:
+             choice = input("Enter your choice: ")
+             if choice == "1":
+                BookManager.add_books()
+             elif choice == "2":
+                Information.print_books()
+             elif choice == "3":
+                BookManager.search_books()
+
 
 
 class BookManager:
-    # @staticmethod
-    # def menu():
-    #     Information.printed_menu()
-    # @staticmethod
-    # def info():
-    #     Information.print_books()
+
     @staticmethod
     def add_books():
         if not Information.books:
             print(f"Library list is empty")
             return
-        while True:
-            user_add_book = input("Do you want to add book to the library? (y/n): ")
-            if user_add_book == "y":
-                book_title = input("Enter book name: ")
+        book_title = input("Enter the name of the book you want to add, press q to exit: ")
+        if book_title == "q":
+            print(f"exiting")
+            Information.printed_menu()
+        elif not book_title:
+            print(f"book title is empty")
+        else:
+             try:
+                int(book_title)
+                print(f"Book title must be a name not a number")
 
-                if book_title.isdigit():
-                    print(f"Enter the valid book title")
-                    continue
-
-                if not book_title:
-                    print("Book title cannot be empty")
-                    continue
-                print(f"Book added successfully")
+             except ValueError:
+                print(f"{book_title} added successfully")
                 new_book = {
                     "title": book_title,
                     "author": "Unknown",
@@ -65,20 +62,13 @@ class BookManager:
                     "status": "available"
                 }
                 Information.books.append(new_book)
-                # BookManager.info()
-                Information.print_books()
-            elif user_add_book == "n":
-                print(f"exiting the menu..")
-                break
-            else:
-                print("Invalid input, Enter y or n")
 
     @staticmethod
     def search_books():
         if not Information.books:
             print(f"No books available at the moment")
             return
-        search_book = input("Enter the book you are looking for : ")
+        search_book = input("Enter the book you are looking for : ").strip().lower()
         found = False
         for book in Information.books:
             if search_book in book["title"].lower():
@@ -89,8 +79,6 @@ class BookManager:
 
 
 Information.printed_menu()
-BookManager.add_books()
-BookManager.search_books()
 
 
 
