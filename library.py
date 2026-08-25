@@ -1,8 +1,8 @@
 class Information:
-    books = [{"title": "Kafka on the shore", "author": "Haruki Murakami", "year": 2020, "status": "available"},
-             {"title": "The plague", "author": "Albert Camus", "year": 1900, "status": "available"},
-             {"title": "The setting sun", "author": "Dazai", "year": 1998, "status": "available"},
-             {"title": "Sputnik sweatheart", "author": "Haruki Murakami", "year": 2021, "status": "borrowed"}
+    books = [{"title": "Kafka on the shore", "author": "Haruki Murakami", "year": 2020, "status": "Available"},
+             {"title": "The plague", "author": "Albert Camus", "year": 1900, "status": "Available"},
+             {"title": "The setting sun", "author": "Dazai", "year": 1998, "status": "Available"},
+             {"title": "Sputnik sweatheart", "author": "Haruki Murakami", "year": 2021, "status": "Available"},
              ]
 
     @staticmethod
@@ -10,8 +10,7 @@ class Information:
         print("\nBOOKS LIST")
         print(f"--" * 30)
         for i, book in enumerate(Information.books, start=1):
-            status = "Available" if book["status"] == "available" else "Borrowed"
-            print(f"{i} . {book['title']} - {book['author']} - {book['year']} - {status}")
+            print(f"{i} . {book['title']} - {book['author']} - {book['year']} - {book['status']}")
         print(f"--" * 30)
 
     @staticmethod
@@ -32,6 +31,8 @@ class Information:
                 Information.print_books()
              elif choice == "3":
                 BookManager.search_books()
+             elif choice == "4":
+                 BookManager.borrowing_book()
 
 
 
@@ -76,6 +77,33 @@ class BookManager:
                 found = True
         if not found:
             print(f"Book {search_book} not found")
+    @staticmethod
+    def borrowing_book():
+        if not Information.books:
+            print(f"Book list is empty at the moment")
+            return
+        borrowed_book = input("Enter the book you are going to borrow : ").strip().lower()
+        found = False
+
+        for book in Information.books:
+            if borrowed_book in book["title"].lower():
+                found = True
+                if book["status"] == "borrowed":
+                    print(f"Book {book['title']} is already borrowed")
+                    continue
+
+                borrowing = input(f"{book["title"]} is available, Are you sure about borrowing it? (y/n): ").strip().lower()
+                if borrowing == "y":
+                    book["status"] = "borrowed"
+                    print(f"Book {book['title']} borrowing successfully")
+                else:
+                    print(f"Book {book['title']} borrowing failed")
+        if not found:
+            print(f"Book '{borrowed_book}' not found ")
+
+
+
+
 
 
 Information.printed_menu()
