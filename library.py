@@ -1,8 +1,12 @@
 class Information:
-    books = [{"title": "Kafka on the shore", "author": "Haruki Murakami", "year": 2020, "status": "Available"},
-             {"title": "The plague", "author": "Albert Camus", "year": 1900, "status": "Available"},
-             {"title": "The setting sun", "author": "Dazai", "year": 1998, "status": "Available"},
-             {"title": "Sputnik sweatheart", "author": "Haruki Murakami", "year": 2021, "status": "Available"},
+    books = [{"title": "Kafka on the shore", "author": "Haruki Murakami", "year": 2002, "status": "Available"},
+             {"title": "The Plague", "author": "Albert Camus", "year": 1947, "status": "Available"},
+             {"title": "The Setting Sun", "author": "Osamu Dazai", "year": 1947, "status": "Available"},
+             {"title": "Me before You", "author": "jojo Moyes", "year": 2012, "status": "Borrowed"},
+             {"title": "Normal people", "author": "Sally Rooney", "year": 2018, "status": "Available"},
+             {"title": "The Song of Achilles", "author": "Madeline Miller", "year": 2011, "status": "Borrowed"},
+             {"title": "Middlesex", "author": "Jeffrey Eugenides", "year": 2002, "status": "Borrowed"},
+
              ]
 
     @staticmethod
@@ -33,6 +37,11 @@ class Information:
                 BookManager.search_books()
              elif choice == "4":
                  BookManager.borrowing_book()
+             elif choice == "5":
+                 BookManager.return_book()
+             elif choice == "6":
+                 pass
+
 
 
 
@@ -88,7 +97,7 @@ class BookManager:
         for book in Information.books:
             if borrowed_book in book["title"].lower():
                 found = True
-                if book["status"] == "borrowed":
+                if book["status"] == "Borrowed":
                     print(f"Book {book['title']} is already borrowed")
                     continue
 
@@ -100,6 +109,18 @@ class BookManager:
                     print(f"Book {book['title']} borrowing failed")
         if not found:
             print(f"Book '{borrowed_book}' not found ")
+    @staticmethod
+    def return_book():
+        returning = input(f"Enter the book you are going to return : ").strip().lower()
+        found = False
+        for book in Information.books:
+            if returning in book["title"].lower():
+                found = True
+                print(f"Book {returning} returned successfully")
+                book["status"] = "Available"
+        if not found:
+            print(f"The book you want to return is not for this library, Talk to the librarian.")
+
 
 
 
